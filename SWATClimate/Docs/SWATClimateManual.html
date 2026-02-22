@@ -1,0 +1,1218 @@
+
+<!doctype html>
+<html lang="en-GB" dir="ltr">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>SWATClimate Manual</title>
+        <link rel="stylesheet" href="styles.css">
+        <script src="g:\My Drive\Coding\Python\SWATClimate_Dev\Docs\search.js"></script>
+    </head>
+    <body>
+        <div class="container">
+            <div class="sidebar">
+                <input type="text" id="searchInput" onkeyup="filterSidebar()" placeholder="Search functions..." title="Type to search">
+                <a class="side-head" href="#top">Introduction</a><a class="side-head" href="#set-up">Setting up SWATClimate</a><a class="side-head" href="#key-objects">Key Objects Overview</a>
+<details class="toolbox-details" id="details-swatclimate-object">
+    <summary class="toolbox-summary side-head">SWATClimate</summary>
+<a class="tool-func func" href="#swatclimate-create_directory">.create_directory</a><a class="tool-func func" href="#swatclimate-delete_directory">.delete_directory</a><a class="tool-func func" href="#swatclimate-delete_file">.delete_file</a><a class="tool-func func" href="#swatclimate-directory_exists">.directory_exists</a><a class="tool-func func" href="#swatclimate-display_format">.display_format</a><a class="tool-func func" href="#swatclimate-display_object_functions">.display_object_functions</a><a class="tool-func func" href="#swatclimate-display_processing_time">.display_processing_time</a><a class="tool-func func" href="#swatclimate-display_total_functions">.display_total_functions</a><a class="tool-func func" href="#swatclimate-file_exists">.file_exists</a><a class="tool-func func" href="#swatclimate-get_file_size_in_input_dir">.get_file_size_in_input_dir</a><a class="tool-func func" href="#swatclimate-get_files_in_input_dir">.get_files_in_input_dir</a><a class="tool-func func" href="#swatclimate-get_in_dir">.get_in_dir</a><a class="tool-func func" href="#swatclimate-get_out_dir">.get_out_dir</a><a class="tool-func func" href="#swatclimate-get_overwrite_state">.get_overwrite_state</a><a class="tool-func func" href="#swatclimate-initialize_progress_counter">.initialize_progress_counter</a><a class="tool-func func" href="#swatclimate-initialize_timer">.initialize_timer</a><a class="tool-func func" href="#swatclimate-load_example_pcp">.load_example_pcp</a><a class="tool-func func" href="#swatclimate-load_example_tmp">.load_example_tmp</a><a class="tool-func func" href="#swatclimate-load_example_wnd">.load_example_wnd</a><a class="tool-func func" href="#swatclimate-new_cd">.new_cd</a><a class="tool-func func" href="#swatclimate-num_files_in_input_dir">.num_files_in_input_dir</a><a class="tool-func func" href="#swatclimate-open_file">.open_file</a><a class="tool-func func" href="#swatclimate-read_hmd">.read_hmd</a><a class="tool-func func" href="#swatclimate-read_pcp">.read_pcp</a><a class="tool-func func" href="#swatclimate-read_pet">.read_pet</a><a class="tool-func func" href="#swatclimate-read_raw_text">.read_raw_text</a><a class="tool-func func" href="#swatclimate-read_slr">.read_slr</a><a class="tool-func func" href="#swatclimate-read_tmp">.read_tmp</a><a class="tool-func func" href="#swatclimate-read_wnd">.read_wnd</a><a class="tool-func func" href="#swatclimate-return_processing_time">.return_processing_time</a><a class="tool-func func" href="#swatclimate-set_in_dir">.set_in_dir</a><a class="tool-func func" href="#swatclimate-set_out_dir">.set_out_dir</a><a class="tool-func func" href="#swatclimate-set_overwrite_state">.set_overwrite_state</a><a class="tool-func func" href="#swatclimate-update_progress">.update_progress</a><a class="tool-func func" href="#swatclimate-update_progress_bar">.update_progress_bar</a><a class="tool-func func" href="#swatclimate-version">.version</a><a class="tool-func func" href="#swatclimate-view_manual">.view_manual</a><a class="tool-func func" href="#swatclimate-write_hmd">.write_hmd</a><a class="tool-func func" href="#swatclimate-write_pcp">.write_pcp</a><a class="tool-func func" href="#swatclimate-write_pet">.write_pet</a><a class="tool-func func" href="#swatclimate-write_slr">.write_slr</a><a class="tool-func func" href="#swatclimate-write_tmp">.write_tmp</a><a class="tool-func func" href="#swatclimate-write_wnd">.write_wnd</a></details>
+<details class="toolbox-details" id="details-climatedataset-object">
+    <summary class="toolbox-summary side-head">ClimateDataset</summary>
+<a class="tool-func func" href="#climatedataset-add_leap_days">.add_leap_days</a><a class="tool-func func" href="#climatedataset-add_record">.add_record</a><a class="tool-func func" href="#climatedataset-add_station">.add_station</a><a class="tool-func func" href="#climatedataset-aggregate">.aggregate</a><a class="tool-func func" href="#climatedataset-box_plot">.box_plot</a><a class="tool-func func" href="#climatedataset-check_date_continuity">.check_date_continuity</a><a class="tool-func func" href="#climatedataset-clear_data">.clear_data</a><a class="tool-func func" href="#climatedataset-clear_stats_cache">.clear_stats_cache</a><a class="tool-func func" href="#climatedataset-compare">.compare</a><a class="tool-func func" href="#climatedataset-copy">.copy</a><a class="tool-func func" href="#climatedataset-correlation">.correlation</a><a class="tool-func func" href="#climatedataset-date_intersection">.date_intersection</a><a class="tool-func func" href="#climatedataset-dimensions">.dimensions</a><a class="tool-func func" href="#climatedataset-display_object_functions">.display_object_functions</a><a class="tool-func func" href="#climatedataset-display_stats">.display_stats</a><a class="tool-func func" href="#climatedataset-drop_leap_days">.drop_leap_days</a><a class="tool-func func" href="#climatedataset-drop_record">.drop_record</a><a class="tool-func func" href="#climatedataset-drop_station">.drop_station</a><a class="tool-func func" href="#climatedataset-drop_stations">.drop_stations</a><a class="tool-func func" href="#climatedataset-extend">.extend</a><a class="tool-func func" href="#climatedataset-filter_date">.filter_date</a><a class="tool-func func" href="#climatedataset-filter_extent">.filter_extent</a><a class="tool-func func" href="#climatedataset-filter_metadata">.filter_metadata</a><a class="tool-func func" href="#climatedataset-filter_variable">.filter_variable</a><a class="tool-func func" href="#climatedataset-fit">.fit</a><a class="tool-func func" href="#climatedataset-generate_day_range">.generate_day_range</a><a class="tool-func func" href="#climatedataset-generate_station_ids">.generate_station_ids</a><a class="tool-func func" href="#climatedataset-get_data">.get_data</a><a class="tool-func func" href="#climatedataset-get_date_range">.get_date_range</a><a class="tool-func func" href="#climatedataset-get_dates">.get_dates</a><a class="tool-func func" href="#climatedataset-get_dtype">.get_dtype</a><a class="tool-func func" href="#climatedataset-get_metadata">.get_metadata</a><a class="tool-func func" href="#climatedataset-get_missing">.get_missing</a><a class="tool-func func" href="#climatedataset-get_record">.get_record</a><a class="tool-func func" href="#climatedataset-get_sample">.get_sample</a><a class="tool-func func" href="#climatedataset-get_seasons">.get_seasons</a><a class="tool-func func" href="#climatedataset-get_stat">.get_stat</a><a class="tool-func func" href="#climatedataset-get_station">.get_station</a><a class="tool-func func" href="#climatedataset-get_stats">.get_stats</a><a class="tool-func func" href="#climatedataset-get_unit">.get_unit</a><a class="tool-func func" href="#climatedataset-get_variables">.get_variables</a><a class="tool-func func" href="#climatedataset-head">.head</a><a class="tool-func func" href="#climatedataset-histogram">.histogram</a><a class="tool-func func" href="#climatedataset-info">.info</a><a class="tool-func func" href="#climatedataset-is_empty">.is_empty</a><a class="tool-func func" href="#climatedataset-line_plot">.line_plot</a><a class="tool-func func" href="#climatedataset-metadata_to_csv">.metadata_to_csv</a><a class="tool-func func" href="#climatedataset-num_records">.num_records</a><a class="tool-func func" href="#climatedataset-num_stations">.num_stations</a><a class="tool-func func" href="#climatedataset-record_exists">.record_exists</a><a class="tool-func func" href="#climatedataset-regression">.regression</a><a class="tool-func func" href="#climatedataset-rolling_stat">.rolling_stat</a><a class="tool-func func" href="#climatedataset-scatter_plot">.scatter_plot</a><a class="tool-func func" href="#climatedataset-set_data">.set_data</a><a class="tool-func func" href="#climatedataset-set_dates">.set_dates</a><a class="tool-func func" href="#climatedataset-set_metadata">.set_metadata</a><a class="tool-func func" href="#climatedataset-set_seasons">.set_seasons</a><a class="tool-func func" href="#climatedataset-stat_summary">.stat_summary</a><a class="tool-func func" href="#climatedataset-station_exists">.station_exists</a><a class="tool-func func" href="#climatedataset-station_overview">.station_overview</a><a class="tool-func func" href="#climatedataset-station_stat">.station_stat</a><a class="tool-func func" href="#climatedataset-station_to_csv">.station_to_csv</a><a class="tool-func func" href="#climatedataset-stats_to_csv">.stats_to_csv</a><a class="tool-func func" href="#climatedataset-tail">.tail</a></details>
+    <a class="side-head" href="#examples">Example Scripts</a>
+    <a class="func" href="#basic">Basic workflow skeleton</a>
+    <a class="func" href="#statistics">Using the statistics cache</a>
+    <a class="func" href="#plotting">Plotting figures</a>
+    <a class="side-head" href="#license">License</a><a class="side-head" href="#contact-contrib">Contact and Contributions</a>
+            </div>
+
+            <div class="main-content">
+                <h1 id="top">SWATClimate Manual</h1>
+                <p class="updated-timestamp">Last Updated: 2026-02-22 15:36:43</p>
+
+                <div class="section intro-text">
+                    
+<p>SWATClimate is a zero‑dependency Python library for working with SWAT-format climate data. It provides a complete, end‑to‑end environment for reading, transforming, analyzing, and visualizing climate data.</p>
+
+<p>At the highest level, SWATClimate is organized around two core components:</p>
+
+<ul>
+    <li>The <strong>SWATClimate object</strong>, which manages file I/O, directory handling, and workflow utilities</li>
+    <li>The <strong>ClimateDataset object</strong>, a dedicated structure for storing, cleaning, analyzing, and visualizing climate data.</li>
+</ul>
+
+<p>These components work together to support a wide range of real‑world workflows. SWATClimate can read and write all SWAT climate formats; clean, filter, and restructure data; analyze and cache statistics, regressions, and correlations; visualize results using built‑in HTML/SVG plotting tools.</p>
+
+                </div>
+
+                 
+
+<hr>
+<h2 id="set-up">Setting up SWATClimate</h2>
+<div class="section">
+    <p><b>Download</b></p>
+    <p>SWATClimate can be downloaded from the GitHub page. Visit the <a href="https://github.com/NigelVanNieuwenhuizen/SWATClimate">SWATClimate' GitHub</a> to download the .zip file.</p>
+    <p><b>Set up</b></p>
+    <p>Once downloaded, the SWATClimate .zip file must be unzipped. To use SWATClimate in a script, copy the unzipped download package to the
+    directory where the target script is located.</p>
+</div>
+
+<hr>
+<h2 id="key-objects">Key Objects Overview</h2>
+<div class="section">
+    
+        <h3>SWATClimate Object</h3>
+
+        <p>The <strong>SWATClimate</strong> class is the top‑level API for the entire library. 
+        It provides a unified interface for reading and writing data, managing directories, and 
+        coordinating workflows.</p>
+
+        <pre><code>from SWATClimate import SWATClimate
+
+# initialize a SWATClimate object to access library functionality
+sc = SWATClimate()</code></pre>
+
+        <h4>File Input and Output</h4>
+        <p>SWATClimate can read and write the following fixed-width climate formats:</p>
+        <ul>
+            <li> pcp (precipitation)</li>
+            <li> tmp (temperature)</li>
+            <li> wnd (wind speed)</li>
+            <li> slr (solar radiation)</li>
+            <li> hmd (humidity)</li>
+            <li> pet (potential evapotranspiration)</li>
+        </ul>
+        <p>All SWATClimate readers return a ClimateDataset object, and all writers accept one.</p>
+        
+        <h4>Directory and File Management</h4>
+        <p>SWATClimate manages the user’s working environment. It can:</p>
+        <ul>
+            <li>set and retrieve input/output directories</li>
+            <li>list files and file sizes in the input directory</li>
+            <li>check for file or directory existence</li>
+            <li>create or delete files and directories</li>
+            <li>control overwrite behavior</li>
+            <li>view SWAT file format specifications</li>
+        </ul>
+
+        <h4>Workflow Utilities</h4>
+        <p>To support long‑running or multi‑step processes, SWATClimate includes:</p>
+        <ul>
+            <li>timers and processing‑time reporting</li>
+            <li>progress counters and progress bars</li>
+        </ul>
+        <p>These tools make it easier to monitor, debug, and document data‑processing pipelines.</p>
+    
+    
+        <hr class="half-hr">
+        <h3>ClimateDataset Object</h3>
+
+        <p>The ClimateDataset object is the primary data container in the library. It stores climate data 
+        and provides a large collection of methods for cleaning, transforming, analyzing, and visualizing that data.</p>
+
+        <h4>Capabilities of the ClimateDataset Object</h4>
+        <p>The ClimateDataset object includes a wide range of methods for modifying, restructuring, and 
+        analyzing data. Broad areas of functionality include:</p>
+
+        <ul>
+            <li>managing metadata</li>
+            <li>station and record access </li>
+            <li>data cleaning and restructuring </li>
+            <li>inspect structure: variables, units, dates, dimensions</li>
+            <li>filter by date, variable, extent, or metadata</li>
+            <li>handle missing data, leap years, and continuity gaps</li>
+            <li>data display and inspection</li>
+            <li>descriptive, summary, and rolling statistics</li>
+            <li>an internal statistics cache</li>
+            <li>correlation and regression</li>
+            <li>aggregate or extend datasets over time</li>
+            <li>built‑in HTML/SVG plotting</li>
+            <li>CSV export for stations, metadata, and statistics</li>
+        </ul>
+    
+</div>
+
+<hr>
+<h2 id="swatclimate-object">SWATClimate Methods</h2>
+<div class="section">
+<p><code>class SWATClimate()</code></p>
+<p>An object for accessing the functionality of the SWATClimate object.</p>
+<h3>Methods for SWATClimate</h3>
+
+    <div class="function-doc" id="swatclimate-create_directory">
+        <h4><code>create_directory(dir_name)</code></h4>
+        <p>Attempt to create a directory ('dir_name').</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>dir_name (string)</code>: the name of the directory to create. No directory will be created if a folder with this name already exists in this location.</p></div>
+        <p><strong>Example:</strong></p><pre><code>sc.create_directory(dir_name)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="swatclimate-delete_directory">
+        <h4><code>delete_directory(path)</code></h4>
+        <p>Attempt to delete a directory ('path') and all its contents. Directory and contents are NOT sent to the recycle bin and cannot be recovered once deleted.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>path (string)</code>: the name of the directory to delete for, including the path and extension.</p></div>
+        <p><strong>Example:</strong></p><pre><code>sc.delete_directory(path)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="swatclimate-delete_file">
+        <h4><code>delete_file(filename)</code></h4>
+        <p>Attempt to delete a file ('filename'). Files are NOT sent to the recycle bin and cannot be recovered once deleted.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>filename (string)</code>: the name of the file to delete, including the path and extension.</p></div>
+        <p><strong>Example:</strong></p><pre><code>sc.delete_file(filename)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="swatclimate-directory_exists">
+        <h4><code>directory_exists(path)</code></h4>
+        <p>Determine if a directory ('path') exists. Returns True or False.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>path (string)</code>: the name of the directory to check for.</p></div>
+        <p><strong>Example:</strong></p><pre><code>result = sc.directory_exists(path)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="swatclimate-display_format">
+        <h4><code>display_format(dtype)</code></h4>
+        <p>Display the SWAT format information for a given data type.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>dtype (string)</code>: the SWAT data type to display information for. Must be one of: 'pcp', 'tmp', 'wnd', 'slr', 'hmd', or 'pet'.</p></div>
+        <p><strong>Example:</strong></p><pre><code>sc.display_format(dtype)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="swatclimate-display_object_functions">
+        <h4><code>display_object_functions()</code></h4>
+        <p>Print a list of all SWATClimate object methods.</p>
+        
+        <p><strong>Example:</strong></p><pre><code>sc.display_object_functions()</code></pre>
+    </div>
+    
+    <div class="function-doc" id="swatclimate-display_processing_time">
+        <h4><code>display_processing_time(decimals=...)</code></h4>
+        <p>Compute and print the processing time of a block of code. A timer must have been previously initialized.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>decimals (integer)</code>: the number of decimals places the processing time will be rounded to.</p></div>
+        <p><strong>Example:</strong></p><pre><code>sc.display_processing_time(decimals=2)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="swatclimate-display_total_functions">
+        <h4><code>display_total_functions()</code></h4>
+        <p>Print the total number of functions in the SWATClimate object and the ClimateDataset class.</p>
+        
+        <p><strong>Example:</strong></p><pre><code>sc.display_total_functions()</code></pre>
+    </div>
+    
+    <div class="function-doc" id="swatclimate-file_exists">
+        <h4><code>file_exists(filename)</code></h4>
+        <p>Determine if a file ('filename') exists. Returns True or False.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>filename (string)</code>: the name of the file to check for, including the path and extension.</p></div>
+        <p><strong>Example:</strong></p><pre><code>result = sc.file_exists(filename)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="swatclimate-get_file_size_in_input_dir">
+        <h4><code>get_file_size_in_input_dir(file_ext=..., include=..., exclude=..., fmt=...)</code></h4>
+        <p>Return a list of the sizes of files in the input directory.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>file_ext (string, list)</code>: the extension of the file type to determine size of, or a list of extensions to determine size of. May be left blank to include all file extensions.</p><p><code>include (string, list)</code>: a character, subtring, or list of characters and/or substrings that must be included in the file name for the file size to be determined. May be left blank to leave files unfiltered.</p><p><code>exclude (string, list)</code>: a character, subtring, or list of characters and/or substrings that must not be in the file name for the file size to be determined. May be left blank to leave files unfiltered.</p><p><code>fmt (string)</code>: the format of the file sizes to be returned. May be specified as "b" for bytes, "kb" for kilobytes, "mb" for megabytes, or "gb" for gigabytes.</p></div>
+        <p><strong>Example:</strong></p><pre><code>result = sc.get_file_size_in_input_dir(file_ext='', include='', exclude='', fmt='kb')</code></pre>
+    </div>
+    
+    <div class="function-doc" id="swatclimate-get_files_in_input_dir">
+        <h4><code>get_files_in_input_dir(file_ext=..., include=..., exclude=...)</code></h4>
+        <p>Return a list of files in the input directory.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>file_ext (string, list)</code>: the extension of the file type to be returned, or a list of extensions to be returned. May be left blank to include all file extensions.</p><p><code>include (string, list)</code>: a character, subtring, or list of characters and/or substrings that must be included in the file name for the file to be returned. May be left blank to leave files unfiltered.</p><p><code>exclude (string, list)</code>: a character, subtring, or list of characters and/or substrings that must not be in the file name for the file to be returned. May be left blank to leave files unfiltered.</p></div>
+        <p><strong>Example:</strong></p><pre><code>result = sc.get_files_in_input_dir(file_ext='', include='', exclude='')</code></pre>
+    </div>
+    
+    <div class="function-doc" id="swatclimate-get_in_dir">
+        <h4><code>get_in_dir()</code></h4>
+        <p>Return the input directory if an input directory has been set.</p>
+        
+        <p><strong>Example:</strong></p><pre><code>result = sc.get_in_dir()</code></pre>
+    </div>
+    
+    <div class="function-doc" id="swatclimate-get_out_dir">
+        <h4><code>get_out_dir()</code></h4>
+        <p>Return the output directory if an output directory has been set.</p>
+        
+        <p><strong>Example:</strong></p><pre><code>result = sc.get_out_dir()</code></pre>
+    </div>
+    
+    <div class="function-doc" id="swatclimate-get_overwrite_state">
+        <h4><code>get_overwrite_state()</code></h4>
+        <p>Return the state for allowing SWATClimate to overwrite files when writing.</p>
+        
+        <p><strong>Example:</strong></p><pre><code>result = sc.get_overwrite_state()</code></pre>
+    </div>
+    
+    <div class="function-doc" id="swatclimate-initialize_progress_counter">
+        <h4><code>initialize_progress_counter(total)</code></h4>
+        <p>Initialize a progress counter to provide updates (percent complete) on the progress of iterative processing.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>total (integer)</code>: the total number of iterations to provide progress updates for.</p></div>
+        <p><strong>Example:</strong></p><pre><code>sc.initialize_progress_counter(total)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="swatclimate-initialize_timer">
+        <h4><code>initialize_timer()</code></h4>
+        <p>Initialize a timer to measure the processing time of a block of code. Returns start time for convenience.</p>
+        
+        <p><strong>Example:</strong></p><pre><code>result = sc.initialize_timer()</code></pre>
+    </div>
+    
+    <div class="function-doc" id="swatclimate-load_example_pcp">
+        <h4><code>load_example_pcp()</code></h4>
+        <p>Load an example precipitation dataset for experimentation and demonstration purposes and return a new ClimateDataset object.</p>
+        
+        <p><strong>Example:</strong></p><pre><code>result = sc.load_example_pcp()</code></pre>
+    </div>
+    
+    <div class="function-doc" id="swatclimate-load_example_tmp">
+        <h4><code>load_example_tmp()</code></h4>
+        <p>Load an example temperature dataset for experimentation and demonstration purposes and return a new ClimateDataset object.</p>
+        
+        <p><strong>Example:</strong></p><pre><code>result = sc.load_example_tmp()</code></pre>
+    </div>
+    
+    <div class="function-doc" id="swatclimate-load_example_wnd">
+        <h4><code>load_example_wnd()</code></h4>
+        <p>Load an example wind speed dataset for experimentation and demonstration purposes and return a new ClimateDataset object.</p>
+        
+        <p><strong>Example:</strong></p><pre><code>result = sc.load_example_wnd()</code></pre>
+    </div>
+    
+    <div class="function-doc" id="swatclimate-new_cd">
+        <h4><code>new_cd(variable)</code></h4>
+        <p>Create a new empty ClimateDataset object to hold SWAT climate data.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>variable (string)</code>: the string representing the climate variable the ClimateDataset will hold. Can be specified as "pcp", "tmp", "wnd", "slr", "hmd", or "pet".</p></div>
+        <p><strong>Example:</strong></p><pre><code>result = sc.new_cd(variable)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="swatclimate-num_files_in_input_dir">
+        <h4><code>num_files_in_input_dir(file_ext=..., include=..., exclude=...)</code></h4>
+        <p>Return the number of files in the input directory.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>file_ext (string, list)</code>: the extension of the file type to be counted. May be left blank to include all file extensions.</p><p><code>include (string, list)</code>: a character, subtring, or list of characters and/or substrings that must be included in the file name for the file to be counted. May be left blank to leave files unfiltered..</p><p><code>exclude (string, list)</code>: a character, subtring, or list of characters and/or substrings that must not be in the file name for the file to be counted. May be left blank to leave files unfiltered..</p></div>
+        <p><strong>Example:</strong></p><pre><code>result = sc.num_files_in_input_dir(file_ext='', include='', exclude='')</code></pre>
+    </div>
+    
+    <div class="function-doc" id="swatclimate-open_file">
+        <h4><code>open_file(filename=...)</code></h4>
+        <p>Open a file ('filename') with the default program specified by the operating system.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>filename (string)</code>: the name of the file to be opened, including the path and extension.</p></div>
+        <p><strong>Example:</strong></p><pre><code>sc.open_file(filename='')</code></pre>
+    </div>
+    
+    <div class="function-doc" id="swatclimate-read_hmd">
+        <h4><code>read_hmd(hmd_file, id_delim=..., start_char=..., width=..., has_metadata=...)</code></h4>
+        <p>Attempt to read a SWAT-format humidity file ('hmd_file') with a ".hmd" extension and store the data in a new ClimateDataset object.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>hmd_file (string)</code>: the name of the humidity file to be read, including the ".hmd" extension.</p><p><code>id_delim (string)</code>: the delimiter to separate station IDs with.</p><p><code>start_char (integer)</code>: for station metadata, the position where metadata values begin.</p><p><code>width (integer)</code>: the width of each value in digits.</p><p><code>has_metadata (Boolean)</code>: flag to indicate if file has station id metadata.</p></div>
+        <p><strong>Example:</strong></p><pre><code>result = sc.read_hmd(hmd_file, id_delim=',', start_char=8, width=8, has_metadata=True)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="swatclimate-read_pcp">
+        <h4><code>read_pcp(pcp_file, id_delim=..., start_char=..., width=..., has_metadata=...)</code></h4>
+        <p>Attempt to read a SWAT-format precipitation file ('pcp_file') with a ".pcp" extension and store the data in a new ClimateDataset object.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>pcp_file (string)</code>: the name of the precipitation file to be read, including the ".pcp" extension.</p><p><code>id_delim (string)</code>: the delimiter to separate station IDs with.</p><p><code>start_char (integer)</code>: for station metadata, the position where metadata values begin.</p><p><code>width (integer)</code>: the width of each value in digits.</p><p><code>has_metadata (Boolean)</code>: flag to indicate if file has station id, latitude, longitude, and elevation metadata.</p></div>
+        <p><strong>Example:</strong></p><pre><code>result = sc.read_pcp(pcp_file, id_delim=',', start_char=8, width=5, has_metadata=True)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="swatclimate-read_pet">
+        <h4><code>read_pet(pet_file, id_delim=..., start_char=..., width=..., has_metadata=...)</code></h4>
+        <p>Attempt to read a SWAT-format potential evapotranspiration file ('pet_file') with a ".pet" extension and store the data in a new ClimateDataset object.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>pet_file (string)</code>: the name of the potential evapotranspiration file to be read, including the ".pet" extension.</p><p><code>id_delim (string)</code>: the delimiter to separate station IDs with.</p><p><code>start_char (integer)</code>: for station metadata, the position where metadata values begin.</p><p><code>width (integer)</code>: the width of each value in digits.</p><p><code>has_metadata (Boolean)</code>: flag to indicate if file has station id metadata.</p></div>
+        <p><strong>Example:</strong></p><pre><code>result = sc.read_pet(pet_file, id_delim=',', start_char=8, width=5, has_metadata=True)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="swatclimate-read_raw_text">
+        <h4><code>read_raw_text(text_file, extension)</code></h4>
+        <p>Attempt to read a raw text file ('text_file') and return the contents as a nested list. Data is not returned in a ClimateDataset object.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>text_file (string)</code>: the name of the text file to be read, including the extension.</p><p><code>extension (string)</code>: the extension of the file to be read.</p></div>
+        <p><strong>Example:</strong></p><pre><code>result = sc.read_raw_text(text_file, extension)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="swatclimate-read_slr">
+        <h4><code>read_slr(slr_file, id_delim=..., start_char=..., width=..., has_metadata=...)</code></h4>
+        <p>Attempt to read a SWAT-format solar radiation file ('slr_file') with a ".slr" extension and store the data in a new ClimateDataset object.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>slr_file (string)</code>: the name of the solar radiation file to be read, including the ".slr" extension.</p><p><code>id_delim (string)</code>: the delimiter to separate station IDs with.</p><p><code>start_char (integer)</code>: for station metadata, the position where metadata values begin.</p><p><code>width (integer)</code>: the width of each value in digits.</p><p><code>has_metadata (Boolean)</code>: flag to indicate if file has station id metadata.</p></div>
+        <p><strong>Example:</strong></p><pre><code>result = sc.read_slr(slr_file, id_delim=',', start_char=8, width=8, has_metadata=True)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="swatclimate-read_tmp">
+        <h4><code>read_tmp(tmp_file, id_delim=..., start_char=..., width=..., has_metadata=...)</code></h4>
+        <p>Attempt to read a SWAT-format temperature file ('tmp_file') with a ".tmp" extension and store the data in a new ClimateDataset object.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>tmp_file (string)</code>: the name of the temperature file to be read, including the ".tmp" extension.</p><p><code>id_delim (string)</code>: the delimiter to separate station IDs with.</p><p><code>start_char (integer)</code>: for station metadata, the position where metadata values begin.</p><p><code>width (integer)</code>: the width of each value in digits.</p><p><code>has_metadata (Boolean)</code>: flag to indicate if file has station id, latitude, longitude, and elevation metadata.</p></div>
+        <p><strong>Example:</strong></p><pre><code>result = sc.read_tmp(tmp_file, id_delim=',', start_char=8, width=10, has_metadata=True)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="swatclimate-read_wnd">
+        <h4><code>read_wnd(wnd_file, id_delim=..., start_char=..., width=..., has_metadata=...)</code></h4>
+        <p>Attempt to read a SWAT-format wind speed file ('wnd_file') with a ".wnd" extension and store the data in a new ClimateDataset object.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>wnd_file (string)</code>: the name of the wind speed file to be read, including the ".wnd" extension.</p><p><code>id_delim (string)</code>: the delimiter to separate station IDs with.</p><p><code>start_char (integer)</code>: for station metadata, the position where metadata values begin.</p><p><code>width (integer)</code>: the width of each value in digits.</p><p><code>has_metadata (Boolean)</code>: flag to indicate if file has station id metadata.</p></div>
+        <p><strong>Example:</strong></p><pre><code>result = sc.read_wnd(wnd_file, id_delim=',', start_char=8, width=8, has_metadata=True)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="swatclimate-return_processing_time">
+        <h4><code>return_processing_time(decimals=...)</code></h4>
+        <p>Compute the processing time of a block of code. A timer must have been previously initialized. Returns a tuple of (processing time, units).</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>decimals (integer)</code>: the number of decimals places the processing time will be rounded to.</p></div>
+        <p><strong>Example:</strong></p><pre><code>result = sc.return_processing_time(decimals=2)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="swatclimate-set_in_dir">
+        <h4><code>set_in_dir(path)</code></h4>
+        <p>Set an input directory ('path') to read files from. Setting an input directory is not required when reading files, however, if an input directory has not been set a path must be specified along with the filename when reading files.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>path (string)</code>: the path of the input directory.</p></div>
+        <p><strong>Example:</strong></p><pre><code>sc.set_in_dir(path)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="swatclimate-set_out_dir">
+        <h4><code>set_out_dir(path)</code></h4>
+        <p>Set an output directory ('path') to write files to. Setting an output directory is not required when writing files, however, if an output directory has not been set a path must be specified along with the filename when writing files.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>path (string)</code>: the path of the output directory.</p></div>
+        <p><strong>Example:</strong></p><pre><code>sc.set_out_dir(path)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="swatclimate-set_overwrite_state">
+        <h4><code>set_overwrite_state(state)</code></h4>
+        <p>Set the state for allowing SWATClimate to overwrite files when writing.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>state (Boolean)</code>: flag to indicate if file overwrite is enabled.</p></div>
+        <p><strong>Example:</strong></p><pre><code>sc.set_overwrite_state(state)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="swatclimate-update_progress">
+        <h4><code>update_progress(display=..., timing=..., decimals=...)</code></h4>
+        <p>Update an initialized progress counter and print the percent completion of an iterative process. Must be called within the iteration loop.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>display (string)</code>: the format of the progress output. May be specified as "percent" to print the percent completion, "total" to print the iteration count, or "total_percent" to print both count and percent.</p><p><code>timing (string)</code>: optional timing information to include. May be specified as "elapsed", "rate", "eta", "elapsed_rate", "elapsed_eta", "rate_eta", or "elapsed_rate_eta".</p><p><code>decimals (integer)</code>: the number of decimals places the processing time will be rounded to.</p></div>
+        <p><strong>Example:</strong></p><pre><code>sc.update_progress(display='percent', timing=None, decimals=2)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="swatclimate-update_progress_bar">
+        <h4><code>update_progress_bar(display=..., length=..., timing=..., decimals=...)</code></h4>
+        <p>Update an initialized progress counter and print a progress bar displaying completion of an iterative process. Must be called within the iteration loop.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>display (string)</code>: the format of the progress output. May be specified as "bar" to print only the progress bar, "percent" to print the progress bar with percent completion, "total" to print the progress bar with the iteration count, or "total_percent" to print the progress bar with both count and percent.</p><p><code>length (integer)</code>: the length of the progress bar in characters. Should be between 5 and 100 characters.</p><p><code>timing (string)</code>: optional timing information to include. May be specified as "elapsed", "rate", "eta", "elapsed_rate", "elapsed_eta", "rate_eta", or "elapsed_rate_eta".</p><p><code>decimals (integer)</code>: the number of decimals places the processing time will be rounded to.</p></div>
+        <p><strong>Example:</strong></p><pre><code>sc.update_progress_bar(display='bar', length=50, timing=None, decimals=2)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="swatclimate-version">
+        <h4><code>version()</code></h4>
+        <p>Print the current version of SWATClimate.</p>
+        
+        <p><strong>Example:</strong></p><pre><code>sc.version()</code></pre>
+    </div>
+    
+    <div class="function-doc" id="swatclimate-view_manual">
+        <h4><code>view_manual()</code></h4>
+        <p>Open a web browser to view the SWATClimate manual.</p>
+        
+        <p><strong>Example:</strong></p><pre><code>sc.view_manual()</code></pre>
+    </div>
+    
+    <div class="function-doc" id="swatclimate-write_hmd">
+        <h4><code>write_hmd(cd, filename, start_char=..., width=..., decimals=...)</code></h4>
+        <p>Attempt to write the data stored in a humidity ClimateDataset to a SWAT-format .hmd file with a ".hmd" extension.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>cd (object)</code>: the ClimateDataset object to be written. Must be of datatype "hmd".</p><p><code>filename (string)</code>: the name of the file to be written.</p><p><code>start_char (integer)</code>: for station metadata, the position where metadata values begin.</p><p><code>width (integer)</code>: the width of each value in digits.</p><p><code>decimals (integer)</code>: the number of decimal places for each float value.</p></div>
+        <p><strong>Example:</strong></p><pre><code>sc.write_hmd(cd, filename, start_char=8, width=8, decimals=3)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="swatclimate-write_pcp">
+        <h4><code>write_pcp(cd, filename, start_char=..., width=..., decimals=...)</code></h4>
+        <p>Attempt to write the data stored in a precipitation ClimateDataset to a SWAT-format .pcp file with a ".pcp" extension.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>cd (object)</code>: the ClimateDataset object to be written. Must be of datatype "pcp".</p><p><code>filename (string)</code>: the name of the file to be written.</p><p><code>start_char (integer)</code>: for station metadata, the position where metadata values begin.</p><p><code>width (integer)</code>: the width of each value in digits.</p><p><code>decimals (integer)</code>: the number of decimal places for each float value.</p></div>
+        <p><strong>Example:</strong></p><pre><code>sc.write_pcp(cd, filename, start_char=8, width=5, decimals=1)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="swatclimate-write_pet">
+        <h4><code>write_pet(cd, filename, start_char=..., width=..., decimals=...)</code></h4>
+        <p>Attempt to write the data stored in a potential evaporation ClimateDataset to a SWAT-format .pet file with a ".pet" extension.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>cd (object)</code>: the ClimateDataset object to be written. Must be of datatype "pet".</p><p><code>filename (string)</code>: the name of the file to be written.</p><p><code>start_char (integer)</code>: for station metadata, the position where metadata values begin.</p><p><code>width (integer)</code>: the width of each value in digits.</p><p><code>decimals (integer)</code>: the number of decimal places for each float value.</p></div>
+        <p><strong>Example:</strong></p><pre><code>sc.write_pet(cd, filename, start_char=8, width=5, decimals=1)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="swatclimate-write_slr">
+        <h4><code>write_slr(cd, filename, start_char=..., width=..., decimals=...)</code></h4>
+        <p>Attempt to write the data stored in a solar radiation ClimateDataset to a SWAT-format .slr file with a ".slr" extension.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>cd (object)</code>: the ClimateDataset object to be written. Must be of datatype "slr".</p><p><code>filename (string)</code>: the name of the file to be written.</p><p><code>start_char (integer)</code>: for station metadata, the position where metadata values begin.</p><p><code>width (integer)</code>: the width of each value in digits.</p><p><code>decimals (integer)</code>: the number of decimal places for each float value.</p></div>
+        <p><strong>Example:</strong></p><pre><code>sc.write_slr(cd, filename, start_char=8, width=8, decimals=3)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="swatclimate-write_tmp">
+        <h4><code>write_tmp(cd, filename, start_char=..., width=..., decimals=...)</code></h4>
+        <p>Attempt to write the data stored in a temperature ClimateDataset to a SWAT-format .tmp file with a ".tmp" extension.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>cd (object)</code>: the ClimateDataset object to be written. Must be of datatype "tmp".</p><p><code>filename (string)</code>: the name of the file to be written.</p><p><code>start_char (integer)</code>: for station metadata, the position where metadata values begin.</p><p><code>width (integer)</code>: the width of each value in digits.</p><p><code>decimals (integer)</code>: the number of decimal places for each float value.</p></div>
+        <p><strong>Example:</strong></p><pre><code>sc.write_tmp(cd, filename, start_char=8, width=10, decimals=1)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="swatclimate-write_wnd">
+        <h4><code>write_wnd(cd, filename, start_char=..., width=..., decimals=...)</code></h4>
+        <p>Attempt to write the data stored in a wind speed ClimateDataset to a SWAT-format .wnd file with a ".wnd" extension.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>cd (object)</code>: the ClimateDataset object to be written. Must be of datatype "wnd".</p><p><code>filename (string)</code>: the name of the file to be written.</p><p><code>start_char (integer)</code>: for station metadata, the position where metadata values begin.</p><p><code>width (integer)</code>: the width of each value in digits.</p><p><code>decimals (integer)</code>: the number of decimal places for each float value.</p></div>
+        <p><strong>Example:</strong></p><pre><code>sc.write_wnd(cd, filename, start_char=8, width=8, decimals=3)</code></pre>
+    </div>
+    </div>
+<hr>
+<h2 id="climatedataset-object">ClimateDataset Methods</h2>
+<div class="section">
+<p><code>class ClimateDataset()</code></p>
+<p>An object for storing and manipulating SWAT climate data.</p>
+<h3>Methods for ClimateDataset</h3>
+
+    <div class="function-doc" id="climatedataset-add_leap_days">
+        <h4><code>add_leap_days()</code></h4>
+        <p>Insert missing leap-day (Feb 29) records into the ClimateDataset. Feb 29 values are computed as the average of Feb 28 and Mar 1. If the dataset ends on Feb 28, Feb 29 is appended with values copied from Feb 28.</p>
+        
+        <p><strong>Example:</strong></p><pre><code>cd.add_leap_days()</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-add_record">
+        <h4><code>add_record(record, date=...)</code></h4>
+        <p>Append a new record to the end of the data. Can be used to add a first record to an empty ClimateDataset. For temperature ClimateDatasets, must be a tuple of records in the order (tmax, tmin).</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>record (list)</code>: the record of values to be appended. If the ClimateDataset is not empty, the new record must be the same length as the number of stations.</p><p><code>date (string)</code>: the ISO-format string of the date to be appended. If dates have already been set for the ClimateDataset, may be left as None.</p></div>
+        <p><strong>Example:</strong></p><pre><code>cd.add_record(record, date=None)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-add_station">
+        <h4><code>add_station(data, station_id=..., latitude=..., longitude=..., elevation=...)</code></h4>
+        <p>Append data for a new station ('data') to the end of the data. This function can also be used to add the first station's data to a new ClimateDataset object. For temperature ClimateDatasets, data must be a tuple of lists in the order (tmax, tmin).</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>data (list)</code>: the list of values to be appended.</p><p><code>station_id (string)</code>: the ID of this station. Required if ClimateDataset already has metadata.</p><p><code>latitude (float)</code>: the latitude value of this station. Required if ClimateDataset already has metadata.</p><p><code>longitude (float)</code>: the longitude value of this station. Required if ClimateDataset already has metadata.</p><p><code>elevation (integer)</code>: the elevation value of this station. Required if ClimateDataset already has metadata.</p></div>
+        <p><strong>Example:</strong></p><pre><code>cd.add_station(data, station_id=None, latitude=None, longitude=None, elevation=None)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-aggregate">
+        <h4><code>aggregate(interval, stat, name=..., decimals=...)</code></h4>
+        <p>Aggregate all stations in the ClimateDataset by the specified temporal interval ('interval') by the specified statistic ('stat'). Results are returned and cached in the ClimateDataset object. For temperature ClimateDatasets, the results are returned in the order of (tmax, tmin).</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>interval (string)</code>: the interval to aggregate stations by. Maybe specified as days, months, seasons, or years. The seasons interval returns a dictionary mapping of all season names and results (or a tuple of tmax, tmin seasonal results for temperature ClimateDatasets), while all other intervals return lists.</p><p><code>stat (string)</code>: the specific statistic to calculate for each interval. Possible statistics are "Count", "Unique Values", "First", "Last", "Sum", "Max", "Min", "Range", "Mean", "Median", "Mode", "IQ1", "IQ3", "IQR", "Standard Deviation", "Standard Error", "Variance", "Coefficient of Variation", "Skewness", and "Kurtosis"</p><p><code>name (string)</code>: the key name to give to the stat in the internal cache. If a name is not specified, the name of the stat will be used. If a statistic already exists in the cache with the same name, it will be overwritten.</p><p><code>decimals (integer)</code>: the number of decimal places float values will be rounded to.</p></div>
+        <p><strong>Example:</strong></p><pre><code>result = cd.aggregate(interval, stat, name=None, decimals=2)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-box_plot">
+        <h4><code>box_plot(stats, labels=..., title=..., x_label=..., y_label=..., num_ticks=..., colour=..., margin=..., filename=..., open_browser=...)</code></h4>
+        <p>Create a box plot from a list of cached statistics ('stats') and configure plot elements. One box will be created per series.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>stats (string, list)</code>: the name of a cached statistic or the list of cached statistics in this ClimateDataset to visualize.</p><p><code>labels (list)</code>: the list of category labels for the x axis. Must be the same length as data.</p><p><code>title (string)</code>: the title of the box plot.</p><p><code>x_label (string)</code>: the label of the x axis.</p><p><code>y_label (string)</code>: the label of the y axis.</p><p><code>num_ticks (integer)</code>: the number of tick marks to draw on the y axis.</p><p><code>colour (string)</code>: the colour of the boxes. If not specified, a random colour will be generated. Colours may be specified as a common colour name or hex code.</p><p><code>margin (integer)</code>: the margin size (in pixels) around the plot area.</p><p><code>filename (string)</code>: the name of the output  file. Include the output file path in the string or prepend sc.get_out_dir() to the filename.</p><p><code>open_browser (Boolean)</code>: flag to indicate if the generated file should be automatically opened in the default web browser.</p></div>
+        <p><strong>Example:</strong></p><pre><code>result = cd.box_plot(stats, labels=None, title='Box Plot', x_label='Categories', y_label='Values', num_ticks=5, colour='#4e79a7', margin=60, filename='box_plot.html', open_browser=False)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-check_date_continuity">
+        <h4><code>check_date_continuity()</code></h4>
+        <p>Check whether ClimateDataset dates forms a continuous, gap-free daily sequence from the earliest date to the latest date and return True or False.</p>
+        
+        <p><strong>Example:</strong></p><pre><code>result = cd.check_date_continuity()</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-clear_data">
+        <h4><code>clear_data()</code></h4>
+        <p>Remove the data, dates, station metadata, and all derived statistics stored in the ClimateDataset object. The data type and variables are not removed.</p>
+        
+        <p><strong>Example:</strong></p><pre><code>cd.clear_data()</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-clear_stats_cache">
+        <h4><code>clear_stats_cache()</code></h4>
+        <p>Clear all computed statistics from the cache.</p>
+        
+        <p><strong>Example:</strong></p><pre><code>cd.clear_stats_cache()</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-compare">
+        <h4><code>compare(cd)</code></h4>
+        <p>Compare this ClimateDataset with another ClimateDataset object ('cd') and return a dictionary of structural differences. Results are ordered self and other.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>cd (object)</code>: the ClimateDataset object to compare against.</p></div>
+        <p><strong>Example:</strong></p><pre><code>result = cd.compare(cd)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-copy">
+        <h4><code>copy()</code></h4>
+        <p>Copy the station metadata, data, dates, and any stored statistics or aggregates of the ClimateDataset and return a new ClimateDataset object.</p>
+        
+        <p><strong>Example:</strong></p><pre><code>result = cd.copy()</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-correlation">
+        <h4><code>correlation(stat1, stat2, name=..., decimals=...)</code></h4>
+        <p>Calculate Pearson's correlation coefficient between a cached statistic ('stat1') and a second variable ('stat2'). Results are cached and returned. For temperature ClimateDatasets, results are returned in the order of (tmax, tmin).</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>stat1 (string)</code>: the name of a cached statistic in this ClimateDataset. This is the first variable in the correlation.</p><p><code>stat2 (string, list)</code>: the second variable. If specified as a string, it must be the name of another cached statistic in the ClimateDataset. If specified as a list, it must be a list of numeric values of the same length as stat1.</p><p><code>name (string)</code>: the key name to give to the stat in the internal cache. If a name is not specified, the name "correlation" will be used. If a statistic already exists in the cache with the same name, it will be overwritten.</p><p><code>decimals (integer)</code>: the number of decimal places float values will be rounded to.</p></div>
+        <p><strong>Example:</strong></p><pre><code>result = cd.correlation(stat1, stat2, name=None, decimals=2)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-date_intersection">
+        <h4><code>date_intersection(cd)</code></h4>
+        <p>Determine if the dates of another ClimateDataset object ('cd') overlap with the dates of this dateset and return both ClimateDatasets filtered by the overlapping range. Returns a tuple of (filtered_cd1, filtered_cd2). If there is no overlap between the date ranges of the ClimateDatasets, a tuple of (None, None) is returned.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>cd (object)</code>: the ClimateDataset object the operation will be performed on. The input ClimateDataset will not be altered by the operation.</p></div>
+        <p><strong>Example:</strong></p><pre><code>result = cd.date_intersection(cd)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-dimensions">
+        <h4><code>dimensions()</code></h4>
+        <p>Return a tuple of (records, stations), representing the total number of records and stations in the data.</p>
+        
+        <p><strong>Example:</strong></p><pre><code>result = cd.dimensions()</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-display_object_functions">
+        <h4><code>display_object_functions()</code></h4>
+        <p>Print a list of all ClimateDataset object functions.</p>
+        
+        <p><strong>Example:</strong></p><pre><code>cd.display_object_functions()</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-display_stats">
+        <h4><code>display_stats()</code></h4>
+        <p>Print the available cached statistics for each variable in this ClimateDataset.</p>
+        
+        <p><strong>Example:</strong></p><pre><code>cd.display_stats()</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-drop_leap_days">
+        <h4><code>drop_leap_days()</code></h4>
+        <p>Remove all leap-day (Feb 29) records and dates from the ClimateDataset.</p>
+        
+        <p><strong>Example:</strong></p><pre><code>cd.drop_leap_days()</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-drop_record">
+        <h4><code>drop_record(record)</code></h4>
+        <p>Remove a specified record ('record') from the data.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>record (integer, string)</code>: the index or date of the record to be removed.</p></div>
+        <p><strong>Example:</strong></p><pre><code>cd.drop_record(record)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-drop_station">
+        <h4><code>drop_station(station)</code></h4>
+        <p>Remove a specified station ('station') from the data.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>station (integer, string)</code>: the index or ID of the station to be removed. If ClimateDataset has no metadata, the index must be given.</p></div>
+        <p><strong>Example:</strong></p><pre><code>cd.drop_station(station)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-drop_stations">
+        <h4><code>drop_stations(stations=..., start=..., stop=...)</code></h4>
+        <p>Remove multiple stations from the ClimateDataset by specifying a list of stations to remove or an index range.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>stations (list)</code>: A list of station indices or station IDs. May be left as None to remove only by range.</p><p><code>start (int)</code>: The starting station index for a range-based removal.</p><p><code>stop (int)</code>: The ending station index (non-inclusive) for a range-based removal.</p></div>
+        <p><strong>Example:</strong></p><pre><code>cd.drop_stations(stations=None, start=None, stop=None)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-extend">
+        <h4><code>extend(cd)</code></h4>
+        <p>Append chronologically subsequent records from another ClimateDataset ('cd') to the end of this dataset. ClimateDatasets must be of the same variable, have the same number of stations, and dates must have been set for both ClimateDatasets.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>cd (object)</code>: the ClimateDataset object to append records from.</p></div>
+        <p><strong>Example:</strong></p><pre><code>cd.extend(cd)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-filter_date">
+        <h4><code>filter_date(condition, threshold)</code></h4>
+        <p>Filter the ClimateDataset by removing records whose ISO dates do not meet a specified threshold condition. Returns a new ClimateDataset object.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>condition (string)</code>: The comparison operator used to evaluate each record date. Must be one of: "<", "<=", ">", ">=", "==", "!=".</p><p><code>threshold (string)</code>: The date string to compare against, in "YYYY-MM-DD" format.</p></div>
+        <p><strong>Example:</strong></p><pre><code>result = cd.filter_date(condition, threshold)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-filter_extent">
+        <h4><code>filter_extent(extent, method=...)</code></h4>
+        <p>Filter the ClimateDataset by removing stations whose latitude and longitude coordinates fall outside or inside a specified bounding box. Returns a new ClimateDataset object.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>extent (list, tuple)</code>: the bounding box given in the order (minx, miny, maxx, maxy), where minx and maxx are longitudes and miny and maxy are latitudes.</p><p><code>method (string)</code>: the method to filter stations by. May be specified as either "inside" or "outside". If "inside", only stations whose coordinates fall within the bounding box are kept. If "outside", only stations whose coordinates fall outside the bounding box are kept.</p></div>
+        <p><strong>Example:</strong></p><pre><code>result = cd.filter_extent(extent, method='inside')</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-filter_metadata">
+        <h4><code>filter_metadata(key, condition, threshold)</code></h4>
+        <p>Filter the ClimateDataset by removing stations whose metadata values do not meet a specified threshold condition. Returns a new ClimateDataset object.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>key (string)</code>: the metadata key to filter by. Must be one of 'lat', 'lon', or 'elev'.</p><p><code>condition (string)</code>: the condition placed upon each station's metadata value to determine inclusion in the filtered data. Must be one of "<", "<=", ">", ">=", "==", "!=".</p><p><code>threshold (integer, float)</code>: the numeric threshold to evaluate each station's metadata value against to determine inclusion in the filtered data.</p></div>
+        <p><strong>Example:</strong></p><pre><code>result = cd.filter_metadata(key, condition, threshold)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-filter_variable">
+        <h4><code>filter_variable(condition, threshold, variable=...)</code></h4>
+        <p>Filter the ClimateDataset by removing records whose values in a specified variable do not meet a threshold condition. Returns a new ClimateDataset object.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>condition (string)</code>: The comparison operator used to evaluate each record date. Must be one of: "<", "<=", ">", ">=", "==", "!=".</p><p><code>threshold (integer, float)</code>: the numeric threshold to evaluate each value in the specified variable against to determine inclusion in the filtered data.</p><p><code>variable (string)</code>: the variable to filter by. For dataset types with only one variable (pcp, wnd, slr, hmd, pet), this may be left as None. For temperature ClimateDatasets ('tmp'), this must be either 'tmax' or 'tmin'.</p></div>
+        <p><strong>Example:</strong></p><pre><code>result = cd.filter_variable(condition, threshold, variable=None)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-fit">
+        <h4><code>fit(stat, stat_model, name=..., decimals=...)</code></h4>
+        <p>Calculate predicted y-values using a cached linear regression model. Results are cached and returned. For temperature ClimateDatasets, results are returned in the order of (tmax, tmin).</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>stat (string)</code>: the name of the previously calculated statistical result to predict values for.</p><p><code>stat_model (string)</code>: the name of the previously calculated regression model.</p><p><code>name (string)</code>: the key name to give to the stat in the internal cache. If a name is not specified, the name "predicted" will be used. If a statistic already exists in the cache with the same name, it will be overwritten.</p><p><code>decimals (integer)</code>: the number of decimal places predicted values will be rounded to.</p></div>
+        <p><strong>Example:</strong></p><pre><code>result = cd.fit(stat, stat_model, name=None, decimals=2)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-generate_day_range">
+        <h4><code>generate_day_range(start, end, as_list=..., ignore_leap_days=...)</code></h4>
+        <p>Generate a list of daily dates in a yyyy-mm-dd format within the specified range and set the dates of the ClimateDataset. Can be returned as a list of dates instead.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>start (string)</code>: the starting date in the date range. Must be in a "yyyy-mm-dd" format. Any character may be used to separate date parts, but separators must be the same between start and end dates.</p><p><code>end (string)</code>: the ending date in the date range. Date range is inclusive. Must be in a "yyyy-mm-dd" format. A hyphen "-", forward slash "/", or space " " may be used to separate date parts.</p><p><code>as_list (Boolean)</code>: flag to indicate if generated dates will be returned as a list. If False, dates will be used to set the ClimateDataset dates.</p><p><code>ignore_leap_days (Boolean)</code>: flag to indicate if leap days will be included.</p></div>
+        <p><strong>Example:</strong></p><pre><code>cd.generate_day_range(start, end, as_list=False, ignore_leap_days=False)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-generate_station_ids">
+        <h4><code>generate_station_ids(prefix=...)</code></h4>
+        <p>Generate station IDs if the ClimateDataset does not already have metadata. ClimateDataset must have data to generate station IDs.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>prefix (string)</code>: the prefix to add to each station number, if desired. If None, only string numerals will be used.</p></div>
+        <p><strong>Example:</strong></p><pre><code>cd.generate_station_ids(prefix=None)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-get_data">
+        <h4><code>get_data()</code></h4>
+        <p>Return all data records in the ClimateDataset object as a nested list, not including dates. Temperature ClimateDatasets will return a tuple of (tmax, tmin).</p>
+        
+        <p><strong>Example:</strong></p><pre><code>result = cd.get_data()</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-get_date_range">
+        <h4><code>get_date_range()</code></h4>
+        <p>Return a tuple of (start date, end date) from the ClimateDataset dates.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>vals (list)</code>: the list of dates the operation will be performed on. The input list will not be altered by the operation.</p></div>
+        <p><strong>Example:</strong></p><pre><code>result = cd.get_date_range()</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-get_dates">
+        <h4><code>get_dates(interval=...)</code></h4>
+        <p>Return a list of dates with the specified interval.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>interval (string)</code>: the interval of the dates to return. May be specified as "Days", "Months", or "Years".</p></div>
+        <p><strong>Example:</strong></p><pre><code>result = cd.get_dates(interval='Days')</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-get_dtype">
+        <h4><code>get_dtype()</code></h4>
+        <p>Return the data type of the ClimateDataset.</p>
+        
+        <p><strong>Example:</strong></p><pre><code>result = cd.get_dtype()</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-get_metadata">
+        <h4><code>get_metadata(keys=...)</code></h4>
+        <p>Return the selected station metadata as specified by keys. If keys is None, the entire station metadata dictionary is returned. If only one key is specified, a list of the key values will be returned. If multiple keys are specified, a dictionary of key values will be returned.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>keys (list, string)</code>: a list or string of keys to return.</p></div>
+        <p><strong>Example:</strong></p><pre><code>result = cd.get_metadata(keys=None)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-get_missing">
+        <h4><code>get_missing()</code></h4>
+        <p>Return the invalid/missing value of the ClimateDataset.</p>
+        
+        <p><strong>Example:</strong></p><pre><code>result = cd.get_missing()</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-get_record">
+        <h4><code>get_record(record)</code></h4>
+        <p>Return the values of a specified record. For Temperature ClimateDatasets, a tuple in the order of (tmax, tmin) will be returned.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>record (string, integer)</code>: the index or date of the record to be returned.</p></div>
+        <p><strong>Example:</strong></p><pre><code>result = cd.get_record(record)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-get_sample">
+        <h4><code>get_sample(num_records)</code></h4>
+        <p>Get a random sample of records ('num_records') and return a new ClimateDataset object. Station metadata will be transferred to the new ClimateDataset, but any cached statistics will not be transferred.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>num_records (integer)</code>: the number of records in the new ClimateDataset.</p></div>
+        <p><strong>Example:</strong></p><pre><code>result = cd.get_sample(num_records)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-get_seasons">
+        <h4><code>get_seasons()</code></h4>
+        <p>Return the season mappings dictionary.</p>
+        
+        <p><strong>Example:</strong></p><pre><code>result = cd.get_seasons()</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-get_stat">
+        <h4><code>get_stat(stat)</code></h4>
+        <p>Return the result of a cached statistical operation. For temperature ClimateDatasets, the results are returned in the order of (tmax, tmin).</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>stat (string)</code>: the name of the result to be returned.</p></div>
+        <p><strong>Example:</strong></p><pre><code>result = cd.get_stat(stat)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-get_station">
+        <h4><code>get_station(station, include_metadata=...)</code></h4>
+        <p>Return the values of a specified station. If metadata is requested, a dictionary will be returned with the variable name as the key for the station's data. Otherwise a list is returned. For temperature ClimateDatasets, a tuple in the order of (tmax, tmin) is returned.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>column (integer, string)</code>: the index or header of the column to be returned.</p><p><code>include_metadata (Boolean)</code>: flag to indicate if metadata will be included in the return. If True, the return becomes a dictionary rather than a list.</p></div>
+        <p><strong>Example:</strong></p><pre><code>result = cd.get_station(station, include_metadata=False)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-get_stats">
+        <h4><code>get_stats()</code></h4>
+        <p>Return the entire statistics cache as a dictionary. For temperature ClimateDatasets, the results are returned in the order of (tmax, tmin).</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>stat (string)</code>: the name of the result to be returned.</p></div>
+        <p><strong>Example:</strong></p><pre><code>result = cd.get_stats()</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-get_unit">
+        <h4><code>get_unit()</code></h4>
+        <p>Return the variable unit of the ClimateDataset.</p>
+        
+        <p><strong>Example:</strong></p><pre><code>result = cd.get_unit()</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-get_variables">
+        <h4><code>get_variables()</code></h4>
+        <p>Return the variables of the ClimateDataset.</p>
+        
+        <p><strong>Example:</strong></p><pre><code>result = cd.get_variables()</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-head">
+        <h4><code>head(num_recs=...)</code></h4>
+        <p>Print the first records ('num_recs') of the ClimateDataset, with truncation of records. If there are less than 10 stations, all stations will be displayed. If there are more than 10 stations, the first five and last five stations will be displayed.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>num_recs (integer)</code>: the number of first records to be printed.</p></div>
+        <p><strong>Example:</strong></p><pre><code>cd.head(num_recs=5)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-histogram">
+        <h4><code>histogram(stat, title=..., x_label=..., y_label=..., num_bins=..., bar_colour=..., margin=..., filename=..., open_browser=...)</code></h4>
+        <p>Create a histogram for a single cached statistic ('stat') and configure plot elements.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>stat (string)</code>: the name of a cached statistic in this ClimateDataset to visualize.</p><p><code>title (string)</code>: the title of the histogram.</p><p><code>x_label (string)</code>: the label of the x axis.</p><p><code>y_label (string)</code>: the label of the y axis.</p><p><code>num_bins (integer, optional)</code>: the number of bins to divide the data into. If not specified, the optimal number of bins is calculated using Sturge's Formula.</p><p><code>bar_colour (string, optional)</code>: the colour of the bars. If not specified, a random colour will be generated. Colours may be specified as a common colour name or hex code.</p><p><code>margin (integer)</code>: the margin size (in pixels) around the plot area.</p><p><code>filename (string)</code>: the name of the output file. Include the output file path in the string or prepend sc.get_out_dir() to the filename.</p><p><code>open_browser (Boolean)</code>: flag to indicate if the generated file should be automatically opened in the default web browser.</p></div>
+        <p><strong>Example:</strong></p><pre><code>result = cd.histogram(stat, title='Histogram', x_label='Value', y_label='Frequency', num_bins=None, bar_colour=None, margin=60, filename='histogram.html', open_browser=False)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-info">
+        <h4><code>info()</code></h4>
+        <p>Print a summary of the ClimateDataset object, including number of records, date range, number of stations, variables, leap day presence, missing value percentage, station metadata, and memory footprint.</p>
+        
+        <p><strong>Example:</strong></p><pre><code>result = cd.info()</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-is_empty">
+        <h4><code>is_empty()</code></h4>
+        <p>Returns True if this ClimateDataset object has no data and False otherwise.</p>
+        
+        <p><strong>Example:</strong></p><pre><code>result = cd.is_empty()</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-line_plot">
+        <h4><code>line_plot(x_var, y_vars, title=..., x_label=..., y_label=..., num_ticks=..., line_weight=..., line_colours=..., trendline=..., trend_colours=..., legend=..., line_labels=..., margin=..., filename=..., open_browser=...)</code></h4>
+        <p>Create a line plot for a single independent variable ('x_var') and one or more dependent variables ('y_vars')  and configure plot elements.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>x_var (list)</code>: the independent variable to be visualized. May be the key of a cached statistic or a date interval. To pass a date interval, use the string "date:interval". Possible intervals include "date:days", "date:months", and "date:years".</p><p><code>y_vars (string, list)</code>: the dependent variable(s) to be visualized. May be a key of a cached statistic, or a list of statistic keys. Each series must match the length of x_var.</p><p><code>title (string)</code>: the title of the line plot.</p><p><code>x_label (string)</code>: the label of the x axis.</p><p><code>y_label (string)</code>: the label of the y axis.</p><p><code>num_ticks (integer)</code>: the number of tick marks to draw on each axis.</p><p><code>line_weight (integer)</code>: the stroke width of the lines on the plot (in pixels).</p><p><code>line_colours (string, list)</code>: if a single dependent variable is given, this should be a single string representing the colour of the line. If multiple dependent variables are given, this should be a list of strings corresponding to the colour of each variable. If no colours are specified or the number of specified colours does not equal the number of dependent variables, random colours will be generated. Colours may be specified as a common colour name or hex code.</p><p><code>trendline (Boolean)</code>: flag to indicate if trend lines for each dependent variable will be calculated and displayed.</p><p><code>trend_colours (string, list)</code>: if a single dependent variable is given, this should be a single string representing the colour of the trend line. If multiple dependent variables are given, this should be a list of strings corresponding to the colour of each trend line. If no colours are specified or the number of specified colours does not equal the number of dependent variables, random colours will be generated. Colours may be specified as a common colour name or hex code.</p><p><code>legend (Boolean)</code>: flag to indicate if a legend will be displayed.</p><p><code>line_labels (string, list)</code>: the labels of each dependent variable series. If no labels are given, generic labels ("Series 1", "Series 2", ...) will be generated. A legend must be created to view series labels.</p><p><code>margin (integer)</code>: the margin size (in pixels) around the plot area.</p><p><code>filename (string)</code>: the name of the output file. Include the output file path in the string or prepend sc.get_out_dir() to the filename.</p><p><code>open_browser (Boolean)</code>: flag to indicate if the generated file should be automatically opened in the default web browser.</p></div>
+        <p><strong>Example:</strong></p><pre><code>result = cd.line_plot(x_var, y_vars, title='Line Plot', x_label='Independent Variable', y_label='Dependent Variable', num_ticks=5, line_weight=2, line_colours=None, trendline=False, trend_colours=None, legend=False, line_labels=None, margin=60, filename='line_plot.html', open_browser=False)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-metadata_to_csv">
+        <h4><code>metadata_to_csv(filename)</code></h4>
+        <p>Write all station metadata to a CSV file. Does not honour the output directory or the overwrite state stored in the SWATClimate object.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>filename (string)</code>: the filename of the CSV to write. Include the output file path in the string or prepend sc.get_out_dir() to the filename.</p></div>
+        <p><strong>Example:</strong></p><pre><code>cd.metadata_to_csv(filename)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-num_records">
+        <h4><code>num_records()</code></h4>
+        <p>Return the total number of records in the data</p>
+        
+        <p><strong>Example:</strong></p><pre><code>result = cd.num_records()</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-num_stations">
+        <h4><code>num_stations()</code></h4>
+        <p>Return the total number of stations in the data.</p>
+        
+        <p><strong>Example:</strong></p><pre><code>result = cd.num_stations()</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-record_exists">
+        <h4><code>record_exists(record)</code></h4>
+        <p>Determine if the specified record ('record') exists in the ClimateDataset object. Returns True or False.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>record (integer, string)</code>: the index or date to be checked. May be an integer index or an ISO-format date string.</p></div>
+        <p><strong>Example:</strong></p><pre><code>result = cd.record_exists(record)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-regression">
+        <h4><code>regression(stat1, stat2=..., name=..., decimals=...)</code></h4>
+        <p>Calculate the equation of the regression line between an dependent variable ('stat1') and an independent variable ('stat2'). Results are cached as a dictionary, and a dictionary containing the intercept (key: intercept), slope (key: slope), r-squared (key: r_squared), standard error (key: std_error), and residuals (key: residuals) is returned. For temperature ClimateDatasets, results are returned in the order of (tmax, tmin).</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>stat1 (string)</code>: the name of a cached statistic in this ClimateDataset. This is the dependent variable of the regression.</p><p><code>stat2 (string, list)</code>: the independent in the regression. If left as None, the regression is performed against time. If specified as a string, it must be the same of another cached statistic in the ClimateDataset. If specified as a list, it must be a list of numeric values of the same length as stat1.</p><p><code>name (string)</code>: the key name to give to the stat in the internal cache. If a name is not specified, the name "regression" will be used. If a statistic already exists in the cache with the same name, it will be overwritten.</p><p><code>decimals (integer)</code>: the number of decimal places float values will be rounded to.</p></div>
+        <p><strong>Example:</strong></p><pre><code>result = cd.regression(stat1, stat2=None, name=None, decimals=2)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-rolling_stat">
+        <h4><code>rolling_stat(stat, window, method, name=..., decimals=...)</code></h4>
+        <p>Calculate rolling descriptive statistics for a cached statistic ('stat') using a trailing window. Results are cached and returned. For temperature ClimateDatasets, results are returned in the order of (tmax, tmin).</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>stat (string)</code>: the name of a cached statistic in this ClimateDataset.</p><p><code>window (integer)</code>: the number of previous values (including the current one) to include in each rolling window.</p><p><code>method (string)</code>: the descriptive statistic to compute for each window. Possible statistics are "Count", "Unique Values", "First", "Last", "Sum", "Max", "Min", "Range", "Mean", "Median", "Mode", "IQ1", "IQ3", "IQR", "Standard Deviation", "Standard Error", "Variance", "Coefficient of Variation", "Skewness", and "Kurtosis"</p><p><code>name (string)</code>: the key name to give to the stat in the internal cache. If a name is not specified, the name of the method will be used. If a statistic already exists in the cache with the same name, it will be overwritten.</p><p><code>decimals (integer)</code>: the number of decimal places float values will be rounded to.</p></div>
+        <p><strong>Example:</strong></p><pre><code>result = cd.rolling_stat(stat, window, method, name=None, decimals=2)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-scatter_plot">
+        <h4><code>scatter_plot(x_var, y_vars, title=..., x_label=..., y_label=..., num_ticks=..., point_size=..., point_colour=..., point_style=..., trendline=..., trend_colour=..., legend=..., point_labels=..., tooltip_threshold=..., margin=..., filename=..., open_browser=...)</code></h4>
+        <p>Create a scatter plot for a single independent variable ('x_var') and one or more dependent variables ('y_vars') and configure plot elements.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>x_var (list)</code>: the independent variable to be visualized. May be the key of a cached statistic or a date interval. To pass a date interval, use the string "date:interval". Possible intervals include "date:days", "date:months", and "date:years".</p><p><code>y_vars (string, list)</code>: the dependent variable(s) to be visualized. May be a key of a cached statistic, or a list of statistic keys. Each series must match the length of x_var.</p><p><code>title (string)</code>: the title of the scatter plot.</p><p><code>x_label (string)</code>: the label of the x axis.</p><p><code>y_label (string)</code>: the label of the y axis.</p><p><code>num_ticks (integer)</code>: the number of tick marks to draw on each axis.</p><p><code>point_size (integer)</code>: the radius of points on the plot (in pixels).</p><p><code>point_colour (string, list)</code>: if a single dependent variable is given, this should be a single string representing the colour of the points. If multiple dependent variables are given, this should be a list of strings corresponding to the colour of each variable. If no colours are specified or the number of specified colours does not equal the number of dependent variables, random colours will be generated. Colours may be specified as a common colour name or hex code.</p><p><code>point_style (string, list)</code>: the shape of points. May be specified as "circle", "diamond", "square", or "triangle". If a single dependent variable is given, this should be a single string representing the style of the points. If multiple dependent variables are given, this should be a list of strings corresponding to the style of each variable. If no styles are specified or the number of specified styles does not equal the number of dependent variables, random styles will be generated.</p><p><code>trendline (Boolean)</code>: flag to indicate if trend lines for each dependent variable will be calculated and displayed.</p><p><code>trend_colour (string, list)</code>: if a single dependent variable is given, this should be a single string representing the colour of the trend line. If multiple dependent variables are given, this should be a list of strings corresponding to the colour of each trend line. If no colours are specified or the number of specified colours does not equal the number of dependent variables, random colours will be generated. Colours may be specified as a common colour name or hex code.</p><p><code>legend (Boolean)</code>: flag to indicate if a legend will be displayed.</p><p><code>point_labels (string, list)</code>: if a single dependent variable is given, this should be a single string representing the label of the points. If multiple dependent variables are given, this should be a list of strings representing the labels of each variable. If no labels are given, generic labels will be generated. A legend must be created to view point labels.</p><p><code>tooltip_threshold (integer)</code>: the maximum number of points per series for which explicit hover-based tooltips are included.</p><p><code>margin (integer)</code>: the margin size (in pixels) around the plot area.</p><p><code>filename (string)</code>: the name of the output file. Include the output file path in the string or prepend sc.get_out_dir() to the filename.</p><p><code>open_browser (Boolean)</code>: flag to indicate if the generated file should be automatically opened in the default web browser.</p></div>
+        <p><strong>Example:</strong></p><pre><code>result = cd.scatter_plot(x_var, y_vars, title='Scatter Plot', x_label='Independent Variable', y_label='Dependent Variable', num_ticks=5, point_size=3, point_colour=None, point_style=None, trendline=False, trend_colour=None, legend=False, point_labels=None, tooltip_threshold=100, margin=60, filename='scatter_plot.html', open_browser=False)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-set_data">
+        <h4><code>set_data(records)</code></h4>
+        <p>Set the ClimateDataset object data to a nested list of rows, not including dates. Temperature ClimateDatasets require a tuple of nested lists in the order of (tmax, tmin).</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>records (list, tuple)</code>: the nested list of records, or a tuple of nested lists of records.</p></div>
+        <p><strong>Example:</strong></p><pre><code>cd.set_data(records)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-set_dates">
+        <h4><code>set_dates(dates, has_leap_days=...)</code></h4>
+        <p>Set the ClimateDataset dates to a list of dates ('dates') in ISO-format, i.e. yyyy-mm-dd.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>dates (list)</code>: the list of dates strings to set. Dates must be in ISO-format.</p><p><code>has_leap_days (Boolean)</code>: flag to indicate if dates have leap days.</p></div>
+        <p><strong>Example:</strong></p><pre><code>cd.set_dates(dates, has_leap_days=True)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-set_metadata">
+        <h4><code>set_metadata(station_id=..., latitude=..., longitude=..., elevs=...)</code></h4>
+        <p>Set or update station metadata. All metadata lists must be the same length (one entry per station).</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>station_id (list)</code>: the list of string IDs for each station.</p><p><code>latitude (list)</code>: the list of float latitudes for each station.</p><p><code>longitude (list)</code>: the list of float longitude for each station.</p><p><code>elevation (list)</code>: the list of integer elevations for each station.</p></div>
+        <p><strong>Example:</strong></p><pre><code>cd.set_metadata(station_id=None, latitude=None, longitude=None, elevs=None)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-set_seasons">
+        <h4><code>set_seasons(seasons)</code></h4>
+        <p>Set the seasons mapping dictionary to be used for seasonal aggregation.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>seasons (dictionary)</code>: the dictionary of season keys and lists of seasonal months to be used for seasonal aggregation.</p></div>
+        <p><strong>Example:</strong></p><pre><code>cd.set_seasons(seasons)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-stat_summary">
+        <h4><code>stat_summary(stat, decimals=...)</code></h4>
+        <p>Calculate all descriptive statistics of the specified cached statistic ('stat') and return a dictionary of all summary statistics.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>stat (string)</code>: the name of the result to be calculate summary for.</p><p><code>decimals (integer)</code>: the number of decimal places float values will be rounded to.</p></div>
+        <p><strong>Example:</strong></p><pre><code>result = cd.stat_summary(stat, decimals=2)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-station_exists">
+        <h4><code>station_exists(station)</code></h4>
+        <p>Determine if the specified station ('station') exists in the ClimateDataset object. Returns True or False.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>station (integer, string)</code>: the index or ID of the station to be checked.</p></div>
+        <p><strong>Example:</strong></p><pre><code>result = cd.station_exists(station)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-station_overview">
+        <h4><code>station_overview(num_stations=...)</code></h4>
+        <p>Print a table of station metadata.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>num_stations (integer)</code>: the number of stations to display.</p></div>
+        <p><strong>Example:</strong></p><pre><code>cd.station_overview(num_stations=10)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-station_stat">
+        <h4><code>station_stat(station, stat, decimals=...)</code></h4>
+        <p>Calculate and return the specified descriptive statistic ('stat') of the specified station. Station statistics are not cached in the ClimateDataset object. For temperature ClimateDatasets, the results are returned in the order of (tmax, tmin).</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>station (integer, string)</code>: the index or ID of the station to calculate the statistic for.</p><p><code>stat (string)</code>: the specific statistic to return. Possible statistics are "Count", "Unique Values", "First", "Last", "Sum", "Max", "Min", "Range", "Mean", "Median", "Mode", "IQ1", "IQ3", "IQR", "Standard Deviation", "Standard Error", "Variance", "Coefficient of Variation", "Skewness", and "Kurtosis"</p><p><code>decimals (integer)</code>: the number of decimal places float values will be rounded to.</p></div>
+        <p><strong>Example:</strong></p><pre><code>result = cd.station_stat(station, stat, decimals=2)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-station_to_csv">
+        <h4><code>station_to_csv(station, filename)</code></h4>
+        <p>Write the time series for a single station to a CSV file. Does not honour the output directory or the overwrite state stored in the SWATClimate object.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>station (string, integer)</code>: the string ID or the index of the station to write.</p><p><code>filename (string)</code>: the filename of the CSV to write. Include the output file path in the string or prepend sc.get_out_dir() to the filename.</p></div>
+        <p><strong>Example:</strong></p><pre><code>cd.station_to_csv(station, filename)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-stats_to_csv">
+        <h4><code>stats_to_csv(interval, stats, filename)</code></h4>
+        <p>Write one or more cached statistics to a CSV file using the specified date interval. Does not honour the output directory or the overwrite state stored in the SWATClimate object.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>stats (string, list)</code>: the name of a cached statistic or a list of cached statistic names to export. All statistics must have the same length.</p><p><code>interval (string)</code>: the date interval to use for the output. May be specified as "Days", "Months", or "Years". The interval must produce a date list with the same length as the statistics being exported.</p><p><code>filename (string)</code>: the filename of the CSV to write. Include the output file path in the string or prepend sc.get_out_dir() to the filename.</p></div>
+        <p><strong>Example:</strong></p><pre><code>cd.stats_to_csv(interval, stats, filename)</code></pre>
+    </div>
+    
+    <div class="function-doc" id="climatedataset-tail">
+        <h4><code>tail(num_recs=...)</code></h4>
+        <p>Print the last records ('num_recs') of the ClimateDataset, with truncation of records. If there are less than 10 stations, all stations will be displayed. If there are more than 10 stations, the first five and last five stations will be displayed.</p>
+        <div class='parameters'><p><strong>Parameters:</strong></p><p><code>num_recs (integer)</code>: the number of last records to be printed.</p></div>
+        <p><strong>Example:</strong></p><pre><code>cd.tail(num_recs=5)</code></pre>
+    </div>
+    </div>
+<hr>
+<h2 id="examples">Example Scripts</h2>
+<div class="section">
+    <p>This section provides basic example scripts demonstrating common operations with the SWATClimate package, including data input/output, basic manipulation, calculating statistics, and plotting.</p>
+
+    <h3 id="basic">Basic script skeleton</h3>
+    
+        <p>The following example demonstrates a basic SWATClimate workflow and serves as a general script skeleton for most projects. 
+        It shows how to import and instantiate the SWATClimate object, configure directories and overwrite behavior, load and inspect data, 
+        iterate over input files, and use timers and progress counters.
+        These operations form the foundation of typical SWATClimate scripts, and later examples build on the same structure.</p>
+    
+    <pre><code><span class="comment"># ------------------------------------------------------------</span>
+    <span class="comment"># Example 1: Basic SWATClimate Workflow</span>
+    <span class="comment"># ------------------------------------------------------------</span>
+
+    <span class="comment"># Import the SWATClimate class from the SWATClimate package</span>
+    from SWATClimate import SWATClimate
+
+    <span class="comment"># Instantiate the SWATClimate object</span>
+    sc = SWATClimate()
+
+
+    <span class="comment"># ------------------------------------------------------------</span>
+    <span class="comment"># Configure the working environment</span>
+    <span class="comment"># ------------------------------------------------------------</span>
+
+    <span class="comment"># Set input and output directories.</span>
+    <span class="comment"># These are optional—if not set, full file paths must be provided</span>
+    <span class="comment"># when reading or writing files.</span>
+    sc.set_in_dir("path/to/input_directory")
+    sc.set_out_dir("path/to/output_directory")
+
+    <span class="comment"># Control whether existing output files may be overwritten.</span>
+    <span class="comment"># This should be set explicitly in most scripts.</span>
+    sc.set_overwrite_state(True)
+
+
+    <span class="comment"># ------------------------------------------------------------</span>
+    <span class="comment"># Reading data</span>
+    <span class="comment"># ------------------------------------------------------------</span>
+
+    <span class="comment"># Load an example dataset included with SWATClimate</span>
+    data = sc.load_example_pcp()
+
+    <span class="comment"># Or read your own file instead:</span>
+    data = sc.read_pcp("path/to/file.pcp")
+
+
+    <span class="comment"># ------------------------------------------------------------</span>
+    <span class="comment"># Inspecting data</span>
+    <span class="comment"># ------------------------------------------------------------</span>
+
+    <span class="comment"># Display the first few records</span>
+    data.head()
+
+    <span class="comment"># Display metadata.</span>
+    data.info()
+
+
+    <span class="comment"># ------------------------------------------------------------</span>
+    <span class="comment"># Accessing documentation and help</span>
+    <span class="comment"># ------------------------------------------------------------</span>
+
+    <span class="comment"># Open the full SWATClimate manual in a browser</span>
+    sc.view_manual()
+
+    <span class="comment"># ------------------------------------------------------------</span>
+    <span class="comment"># Looping over files in the input directory</span>
+    <span class="comment"># ------------------------------------------------------------</span>
+
+    <span class="comment"># Process all precipitation files in the input directory</span>
+    for file in sc.get_files_in_input_dir(ext=".pcp"):
+        <span class="comment"># ... perform operations on each file</span>
+        pass
+
+
+    <span class="comment"># ------------------------------------------------------------</span>
+    <span class="comment"># Timers and progress indicators</span>
+    <span class="comment"># ------------------------------------------------------------</span>
+
+    <span class="comment"># Initialize a timer to measure execution time</span>
+    sc.initialize_timer()
+
+    <span class="comment"># ... some processing code ...</span>
+
+    <span class="comment"># Display the elapsed processing time</span>
+    sc.display_processing_time()
+
+
+    <span class="comment"># ------------------------------------------------------------</span>
+    <span class="comment"># Progress counters and progress bars</span>
+    <span class="comment"># ------------------------------------------------------------</span>
+
+    <span class="comment"># Initialize a progress counter for iterating over all input files.</span>
+    <span class="comment"># Progress counters and bars can display percent completion,</span>
+    <span class="comment"># iteration count, estimated time remaining (ETA), processing rate,</span>
+    <span class="comment"># and total elapsed time.</span>
+    sc.initialize_progress_counter(total=sc.num_files_in_input_dir())
+
+    for file in sc.get_files_in_input_dir():
+        <span class="comment"># ... process the file ...</span>
+
+        <span class="comment"># Update the progress indicator</span>
+        sc.update_progress()        <span class="comment"># simple textual counter</span>
+        <span class="comment"># or:</span>
+        sc.update_progress_bar()  <span class="comment"># graphical progress bar</span></code></pre>
+    
+    <h3 id="statistics">Using the statistics cache</h3>
+    The following example demonstrates how to perform statistical calculations with a ClimateDataset such as
+        aggregation of daily station data by time intervals, storing and retrieving statistical results in the internal cache of the 
+        ClimateDataset, and writing results to CSV files for further processing.
+    
+    <pre><code><span class="comment"># ------------------------------------------------------------</span>
+    <span class="comment"># Example 2: Using the Statistics Cache</span>
+    <span class="comment"># ------------------------------------------------------------</span>
+
+    <span class="comment"># Import the SWATClimate class from the SWATClimate package</span>
+    from SWATClimate import SWATClimate
+
+    <span class="comment"># Instantiate the SWATClimate object</span>
+    sc = SWATClimate()
+
+    <span class="comment"># Set input and output directories.</span>
+    sc.set_in_dir("path/to/input_directory")
+    sc.set_out_dir("path/to/output_directory")
+
+    <span class="comment"># Control whether existing output files may be overwritten.</span>
+    sc.set_overwrite_state(True)
+
+    <span class="comment"># Read in your data to a ClimateDataset.</span>
+    pcp = sc.read_pcp("pcp.pcp")
+
+    <span class="comment"># Filter records by date.</span>
+    filtered = pcp.filter_date(">=","1990-01-01")
+
+    <span class="comment"># Remove leap-days from the data if your analysis calls for it.</span>
+    filtered.drop_leap_days()
+
+    <span class="comment"># For seasonal aggregation, set a dictionary mapping of season names and the months that comprise them.</span>
+    seasons = {
+        "Winter": [1,2,12],
+        "Spring": [3,4,5],
+        "Summer": [6,7,8],
+        "Fall": [9,10,11]
+    }
+
+    filtered.set_seasons(seasons)
+
+    <span class="comment"># for all date intervals, aggregate climate data using mean</span>
+    for interval in ["Days","Months","Seasons","Years"]:
+
+        <span class="comment"># calculated statistics are both returned and stored in the ClimateDataset's internal cache</span>
+        <span class="comment"># results can be given a name for convenience, otherwise the statistic name will be used</span>
+        result = filtered.aggregate(
+            interval=interval,
+            stat="Mean",
+            name=f"{interval}_Mean"
+        )
+
+        <span class="comment"># OR</span>
+        filtered.aggregate(
+            interval=interval,
+            stat="Mean",
+            name=f"{interval}Mean"
+        )
+        result = filtered.get_stats(f"{interval}_Mean")
+
+        <span class="comment"># write all stats results to CSV files for further analysis. Stats are written with the appropriate date interval as a column</span>
+        <span class="comment"># season results in the cache are prepended with the season name, so we have to treat them separately</span>
+        if interval != "Seasons":
+            filtered.stats_to_csv(
+                interval = interval, 
+                stats=f"{interval}_Mean",
+                filename = sc.get_out_dir() + f"{interval}_pcp.csv"
+            )
+        else:
+            <span class="comment"># seasonal stats produce a value per season per year, so the appropriate time interval is years. Multiple columns like seasons can be added to a single output file.</span>
+            filtered.stats_to_csv(
+                interval = "Years",
+                stats=[f"Winter_{interval}_Mean",f"Spring_{interval}_Mean",f"Summer_{interval}_Mean",f"Fall_{interval}_Mean"],
+                filename = sc.get_out_dir() + "Seasonal_pcp.csv"
+            )</code></pre>
+
+    <h3 id="plotting">Plotting figures</h3>
+    
+This example demonstrates how to create figures using SWATClimate, which generates clean, dependency‑free graphics using pure HTML, CSS, and SVG. The plotting tools are designed to be lightweight, customizable, and easy to integrate into data‑processing workflows without requiring external libraries. Each plot is written directly to an SVG file, which can be opened in any browser and saved as a PNG using the built‑in export button. The examples below illustrate two line plots for different variables and time intervals along with their corresponding output images to show how the rendered figures appear in practice.
+    <pre><code><span class="comment"># ------------------------------------------------------------</span>
+    <span class="comment"># Example 3a: Annual Temperature Plot</span>
+    <span class="comment"># ------------------------------------------------------------</span>
+
+    <span class="comment"># Import SWATClimate</span>
+    from SWATClimate import SWATClimate
+
+    <span class="comment"># Instantiate SWATClimate</span>
+    sc = SWATClimate()
+
+    <span class="comment"># Set output directory and overwrite behavior</span>
+    sc.set_out_dir("path")
+
+    <span class="comment"># Load example dataset</span>
+    tmp = sc.load_example_tmp()
+
+    <span class="comment"># Aggregate data. For temperature ClimateDatasets, aggregation will be performed on tmax and tmin separately</span>
+    tmp.aggregate(
+        interval="Years", <span class="comment"># yearly interval</span>
+        stat="Mean", <span class="comment"># yearly average</span>
+        name="Annual_Mean" <span class="comment"># give the statistic a meaningful name for the statistics cache</span>
+    ) 
+   
+    <span class="comment"># Create a line plot with full customization options</span>
+    <span class="comment"># Plots are automatically written to a file</span>
+    tmp.line_plot(
+        x_var="date:years", <span class="comment"># cached stastics may serve as the x variable, or a time interval by specifying "date:interval". </span>
+        y_vars="Annual_Mean", <span class="comment"># plot a cached statistic. For temperature ClimateDatasets, tmax and tmin will be plotted together</span>
+        x_label="Years",
+        y_label="Average TMP (°C)",
+        title="Annual Plot",
+        trendline=True, <span class="comment"># compute and display trendline</span>
+        legend=True, <span class="comment"># display a legend</span>
+        line_labels=["Tmax","Tmin"], <span class="comment"># give labels to the plotted statistic. Since temperature ClimateDatasets have two variables, provide two labels</span>
+        filename=sc.get_out_dir() + "annual_plots.svg",
+        open_browser = True <span class="comment"># open in browser automatically</span>
+    )</code></pre>
+    <img src="../Assets/Demo_Plots/annual_plot.PNG" alt="Annual plot example" class="example-plot">
+    <pre><code><span class="comment"># ------------------------------------------------------------</span>
+    <span class="comment"># Example 3b: Seasonal Precipitation Plot</span>
+    <span class="comment"># ------------------------------------------------------------</span>
+
+    <span class="comment"># Import SWATClimate</span>
+    from SWATClimate import SWATClimate
+
+    <span class="comment"># Instantiate SWATClimate</span>
+    sc = SWATClimate()
+
+    <span class="comment"># Set output directory and overwrite behavior</span>
+    sc.set_out_dir("path")
+
+    <span class="comment"># Load example dataset</span>
+    pcp = sc.load_example_pcp()
+
+    <span class="comment"># define a dictionary of seasons and months corresponding to those seasons. Any seasonal divisions may be used</span>
+    seasons = {
+        "Winter": [12,1,2],
+        "Spring": [3,4,5],
+        "Summer": [6,7,8],
+        "Fall": [9,10,11]
+    }
+
+    <span class="comment"># set the ClimateDataset's seasons to perform seasonal aggregation with</span>
+    pcp.set_seasons(seasons)
+
+    <span class="comment"># Aggregate data</span>
+    pcp.aggregate(
+        interval="Seasons", <span class="comment"># seasonal interval. One statistic will be stored in the cache for each season</span>
+        stat="Sum", <span class="comment"># seasonal sum</span>
+        name="Seasonal_Sum" <span class="comment"># give the statistic a meaningful name for the statistics cache. For seasonal intervals, the season name will be prepended to the provided name</span>
+    )
+
+    <span class="comment"># Create a line plot with full customization options</span>
+    <span class="comment"># Plots are automatically written to a file</span>
+    pcp.line_plot(
+        x_var="date:years", <span class="comment"># cached stastics may serve as the x variable, or a time interval by specifying "date:interval". </span>
+        y_vars=["Spring_Seasonal_Sum","Summer_Seasonal_Sum","Fall_Seasonal_Sum","Winter_Seasonal_Sum"], <span class="comment"># plot a cached statistic. To plot all seasons, all seaon names must be passed together</span>
+        x_label="Years",
+        y_label="Total PCP (mm)",
+        title="Seasonal Plot",
+        legend=True, <span class="comment"># display a legend</span>
+        line_labels=["Spring","Summer","Fall","Winter"], <span class="comment"># give labels to all plotted statistics</span>
+        filename=sc.get_out_dir() + "seasonal_plots.svg", 
+        open_browser = True <span class="comment"># open in browser automatically</span>
+    )</code></pre>
+    <img src="../Assets/Demo_Plots/seasonal_plot.PNG" alt="Seasonal plot example" class="example-plot">
+</div>
+
+<hr>
+<h2 id="license">License</h2>
+<div class="section">
+    <p>SWATClimate is distributed under the MIT license.</p>
+    <pre class="license-text">MIT License
+
+Copyright (c) 2021-2026 Nigel Van Nieuwenhuizen
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR TORT OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre>
+</div>
+
+<hr>
+<h2 id="contact-contrib">Contact and Contributions</h2>
+<div class="section">
+    <p><b>Contact</b></p>
+    <p>To contact the author, please send an email to <a href="mailto:NigelV77@gmail.com">NigelV77@gmail.com</a>. Questions, bug fixes, suggestions, and code for new functionality are always welcome.</p>
+    
+    
+    <p><b>Contributors</b></p>
+    <p>Thanks to these contributors:</p>
+    <ul>
+        <li>Abigale Stewart, for suggesting improvements to select functions and for being my first test user.</li>
+    </ul>
+    
+</div>
+
+            </div>
+        </div>
+    </body>
+</html>

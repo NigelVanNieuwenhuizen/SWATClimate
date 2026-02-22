@@ -1,0 +1,266 @@
+{
+  "pcp": {
+    "description": "Daily precipitation file (unit: mm). One value per station per day.",
+    "metadata_fields": ["id", "lat", "lon", "elev"],
+    "variables": ["pcp"],
+    "fields": [
+      {
+        "name": "Title (optional)",
+        "line": 1,
+        "position": "unrestricted",
+        "format": "character",
+        "f90_format": "unrestricted"
+      },
+      {
+        "name": "Latitude (optional)",
+        "line": 2,
+        "position": "space 8 - 12",
+        "format": "free",
+        "f90_format": "unrestricted"
+      },
+      {
+        "name": "Longitute (optional)",
+        "line": 3,
+        "position": "space 8 - 12",
+        "format": "free",
+        "f90_format": "unrestricted"
+      },
+      {
+        "name": "Elevation (optional)",
+        "line": 4,
+        "position": "space 8 - 12",
+        "format": "integer",
+        "f90_format": "i5"
+      },
+      {
+        "name": "Year (required)",
+        "line": 5,
+        "position": "space 1 - 4",
+        "format": "integer",
+        "f90_format": "i4"
+      },
+      {
+        "name": "Date (required)",
+        "line": 5,
+        "position": "space 5 - 7",
+        "format": "integer",
+        "f90_format": "i3"
+      },
+      {
+        "name": "Precipitation (required)",
+        "line": 5,
+        "position": "space 8 - 12",
+        "format": "decimal (xxx.x)",
+        "f90_format": "f5.1"
+      }
+    ]
+  },
+
+  "tmp": {
+    "description": "Daily maximum and minimum temperature file (unit: °C). Two values per station per day.",
+    "metadata_fields": ["id", "lat", "lon", "elev"],
+    "variables": ["tmax", "tmin"],
+    "fields": [
+      {
+        "name": "Title (optional)",
+        "line": 1,
+        "position": "unrestricted",
+        "format": "character",
+        "f90_format": "unrestricted"
+      },
+      {
+        "name": "Latitude (optional)",
+        "line": 2,
+        "position": "space 8 - 17",
+        "format": "free",
+        "f90_format": "unrestricted"
+      },
+      {
+        "name": "Longitute (optional)",
+        "line": 3,
+        "position": "space 8 - 17",
+        "format": "free",
+        "f90_format": "unrestricted"
+      },
+      {
+        "name": "Elevation (optional)",
+        "line": 4,
+        "position": "space 8 - 17",
+        "format": "integer",
+        "f90_format": "i5"
+      },
+      {
+        "name": "Year (required)",
+        "line": 5,
+        "position": "space 1 - 4",
+        "format": "integer",
+        "f90_format": "i4"
+      },
+      {
+        "name": "Date (required)",
+        "line": 5,
+        "position": "space 5 - 7",
+        "format": "integer",
+        "f90_format": "i3"
+      },
+      {
+        "name": "Maximum Temperature (required)",
+        "line": 5,
+        "position": "space 8 - 12",
+        "format": "decimal (xxx.x)",
+        "f90_format": "f5.1"
+      },
+      {
+        "name": "Minimum Temperature (required)",
+        "line": 5,
+        "position": "space 13 - 17",
+        "format": "decimal (xxx.x)",
+        "f90_format": "f5.1"
+      }
+    ]
+  },
+
+  "wnd": {
+    "description": "Daily average wind speed file (unit: m/s). One value per station per day.",
+    "metadata_fields": ["id"],
+    "variables": ["wnd"],
+    "fields": [
+      {
+        "name": "Title (optional)",
+        "line": 1,
+        "position": "unrestricted",
+        "format": "character",
+        "f90_format": "unrestricted"
+      },
+      {
+        "name": "Year (required)",
+        "line": 2,
+        "position": "space 1 - 4",
+        "format": "integer",
+        "f90_format": "i4"
+      },
+      {
+        "name": "Date (required)",
+        "line": 2,
+        "position": "space 5 - 7",
+        "format": "integer",
+        "f90_format": "i3"
+      },
+      {
+        "name": "Wind Speed (required)",
+        "line": 2,
+        "position": "space 8 - 15",
+        "format": "decimal (xxxx.xxx)",
+        "f90_format": "f8.3"
+      }
+    ]
+  },
+
+  "slr": {
+    "description": "Daily total solar radiation file (unit: MJ/m²). One value per station per day.",
+    "metadata_fields": ["id"],
+    "variables": ["slr"],
+    "fields": [
+      {
+        "name": "Title (optional)",
+        "line": 1,
+        "position": "unrestricted",
+        "format": "character",
+        "f90_format": "unrestricted"
+      },
+      {
+        "name": "Year (required)",
+        "line": 2,
+        "position": "space 1 - 4",
+        "format": "integer",
+        "f90_format": "i4"
+      },
+      {
+        "name": "Date (required)",
+        "line": 2,
+        "position": "space 5 - 7",
+        "format": "integer",
+        "f90_format": "i3"
+      },
+      {
+        "name": "Solar Radiation (required)",
+        "line": 2,
+        "position": "space 8 - 15",
+        "format": "decimal (xxxx.xxx)",
+        "f90_format": "f8.3"
+      }
+    ]
+  },
+
+  "hmd": {
+    "description": "Daily average relative humidity file (unit: fraction). One value per station per day.",
+    "metadata_fields": ["id"],
+    "variables": ["hmd"],
+    "fields": [
+      {
+        "name": "Title (optional)",
+        "line": 1,
+        "position": "unrestricted",
+        "format": "character",
+        "f90_format": "unrestricted"
+      },
+      {
+        "name": "Year (required)",
+        "line": 2,
+        "position": "space 1 - 4",
+        "format": "integer",
+        "f90_format": "i4"
+      },
+      {
+        "name": "Date (required)",
+        "line": 2,
+        "position": "space 5 - 7",
+        "format": "integer",
+        "f90_format": "i3"
+      },
+      {
+        "name": "Humidity (required)",
+        "line": 2,
+        "position": "space 8 - 15",
+        "format": "decimal (xxxx.xxx)",
+        "f90_format": "f8.3"
+      }
+    ]
+  },
+
+  "pet": {
+    "description": "Daily potential evapotranspiration file (unit: mm). One value per station per day.",
+    "metadata_fields": ["id"],
+    "variables": ["pet"],
+    "fields": [
+      {
+        "name": "Title (optional)",
+        "line": 1,
+        "position": "unrestricted",
+        "format": "character",
+        "f90_format": "unrestricted"
+      },
+      {
+        "name": "Year (required)",
+        "line": 2,
+        "position": "space 1 - 4",
+        "format": "integer",
+        "f90_format": "i4"
+      },
+      {
+        "name": "Date (required)",
+        "line": 2,
+        "position": "space 5 - 7",
+        "format": "integer",
+        "f90_format": "i3"
+      },
+      {
+        "name": "Potential Evapotranspiration (required)",
+        "line": 2,
+        "position": "space 8 - 12",
+        "format": "decimal (xxx.x)",
+        "f90_format": "f5.1"
+      }
+    ]
+  }
+}
