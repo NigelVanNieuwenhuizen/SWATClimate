@@ -3,7 +3,7 @@
 # SWATClimate
 # Author: Nigel Van Nieuwenhuizen, MSc
 # Created: October 2021
-# Last Updated: January 2026
+# Last Updated: July 2026
 
 # Global imports
 import math, random, itertools, operator, statistics, datetime, copy, os, io
@@ -4540,7 +4540,7 @@ class SWATClimate():
 
     def version(self):
         """Print the current version of SWATClimate."""
-        print(f"SWATClimate v1.0.0")
+        print(f"SWATClimate v1.0.1")
 
     def view_manual(self):
         """Open a web browser to view the SWATClimate manual."""
@@ -5060,7 +5060,7 @@ class SWATClimate():
         Parameters:
         
         variable (string): the string representing the climate variable the ClimateDataset will hold. Can be specified as "pcp", "tmp", "wnd", "slr", "hmd", or "pet"."""
-        if not variable.lower() in ["pcp","tmp","wnd"]:
+        if not variable.lower() in ["pcp","tmp","wnd","slr","hmd","pet"]:
             raise ValueError("Unknown variable type. 'variable' must be one of 'pcp', 'tmp', 'wnd', 'slr', 'hmd', 'pet'.")
         return _ClimateDataset(variable)
     
